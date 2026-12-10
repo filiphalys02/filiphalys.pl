@@ -10,9 +10,19 @@
   document.getElementById("project-all").textContent = labels.allProjects;
   document.getElementById("project-back").textContent = labels.back;
 
+  const setMeta = (selector, attribute, value) => {
+    const meta = document.querySelector(selector);
+    if (meta) meta.setAttribute(attribute, value);
+  };
+
   if (!project) {
-    document.title = labels.notFoundTitle + " – " + CONTENT.name;
+    const title = labels.notFoundTitle + " – " + CONTENT.name;
+    document.title = title;
     document.querySelector('meta[name="description"]').setAttribute("content", labels.notFoundText);
+    setMeta('meta[property="og:title"]', "content", title);
+    setMeta('meta[property="og:description"]', "content", labels.notFoundText);
+    setMeta('meta[name="twitter:title"]', "content", title);
+    setMeta('meta[name="twitter:description"]', "content", labels.notFoundText);
     document.getElementById("project-hero").className = "project-hero";
     document.getElementById("project-title").textContent = labels.notFoundTitle;
     document.getElementById("project-overview").textContent = labels.notFoundText;
@@ -26,8 +36,27 @@
   }
 
   const details = project.details;
-  document.title = project.title + " – " + CONTENT.name;
+  const title = project.title + " – " + CONTENT.name;
+  const pageUrl = "https://filiphalys.pl/project.html?project=" + encodeURIComponent(project.slug);
+  const projectImages = {
+    board: "assets/Board-Games-AI.svg",
+    "eta-ambulances": "assets/ETA-Ambulances-Map.png",
+    map: "assets/DataMining-Python-Package.png"
+  };
+  const imagePath = projectImages[project.theme] || "assets/logo.png";
+  const imageUrl = "https://filiphalys.pl/" + imagePath;
+
+  document.title = title;
   document.querySelector('meta[name="description"]').setAttribute("content", project.description);
+  document.querySelector('link[rel="canonical"]').setAttribute("href", pageUrl);
+  setMeta('meta[property="og:title"]', "content", title);
+  setMeta('meta[property="og:description"]', "content", project.description);
+  setMeta('meta[property="og:url"]', "content", pageUrl);
+  setMeta('meta[property="og:image"]', "content", imageUrl);
+  setMeta('meta[property="og:image:alt"]', "content", project.title);
+  setMeta('meta[name="twitter:title"]', "content", title);
+  setMeta('meta[name="twitter:description"]', "content", project.description);
+  setMeta('meta[name="twitter:image"]', "content", imageUrl);
   document.getElementById("project-hero").className = "project-hero project-hero--" + (project.theme || "default");
   document.getElementById("project-year").textContent = project.year;
   document.getElementById("project-title").textContent = project.title;

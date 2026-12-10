@@ -30,6 +30,14 @@
   document.title = C.meta.title;
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute("content", C.meta.description);
+  const setMeta = (selector, attribute, value) => {
+    const meta = document.querySelector(selector);
+    if (meta) meta.setAttribute(attribute, value);
+  };
+  setMeta('meta[property="og:title"]', "content", C.meta.title);
+  setMeta('meta[property="og:description"]', "content", C.meta.description);
+  setMeta('meta[name="twitter:title"]', "content", C.meta.title);
+  setMeta('meta[name="twitter:description"]', "content", C.meta.description);
 
   $("brand").textContent = C.name;
   C.nav.forEach((n) => $("nav").appendChild(linkEl(n.label, n.href)));
